@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Режим владельца — демо «Рули сюда!»</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121315'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ecebe7' stroke-width='3.4'/%3E%3Crect x='14.4' y='4.6' width='3.2' height='4' fill='%23121315'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span>РУЛИ СЮДА!</span><span class="demo-tag">режим владельца</span></a>
+    <a class="top-tel" href="index.html" style="white-space:nowrap">Открыть сайт</a>
+  </div>
+</header>
+<main id="main">
+  <section class="light sec" aria-labelledby="o-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h1 id="o-h" style="font-size:clamp(28px,3.4vw,48px)">Антон, это страница для вас</h1>
+        <p class="lead mut">Покупатели её не видят: ссылки на неё на сайте нет. Здесь коротко, как к вам придут заявки, и вопросы, без ответа на которые часть фактов на сайте пока не стоит.</p>
+      </div>
+      <div class="paths" id="paths"></div>
+      <p class="lead" style="margin-top:36px;max-width:72ch"><b>Сайт сам ничего не отправляет.</b> Клиент видит готовый текст, может его поправить и сам отправляет вам в WhatsApp (текст уже в чате) или в сообщения группы ВК (текст скопирован), а если звонит, текст остаётся у него на экране шпаргалкой. Вопрос «Есть ли подменный руль на время работы?» попадает в сообщение, только если клиент его отметил и только при перетяжке руля.</p>
+    </div>
+  </section>
+  <section class="light sec" aria-labelledby="q-h" style="border-top:1px solid var(--ll)">
+    <div class="wrap" style="max-width:1100px;margin-inline:auto">
+      <div class="sec-head">
+        <h2 id="q-h">Что нужно уточнить у вас</h2>
+        <p class="lead mut">Пока ответа нет, на сайте стоит осторожная формулировка (она указана в скобках) или пункта нет вовсе.</p>
+      </div>
+      <ol class="oq" id="oq"></ol>
+    </div>
+  </section>
+  <section class="light sec" aria-labelledby="s-h" style="border-top:1px solid var(--ll)">
+    <div class="wrap" style="max-width:1100px;margin-inline:auto">
+      <div class="sec-head"><h2 id="s-h">Откуда взято</h2></div>
+      <ul class="oq" style="counter-reset:none">
+        <li style="grid-template-columns:1fr">Фото и спецификации: 24 ваших поста в группе ВК, у каждой работы ссылка на пост.</li>
+        <li style="grid-template-columns:1fr">Цены «от»: карточка на Яндекс Картах (обновлена 5 октября). Цены юбки КПП нет, на сайте «по фото».</li>
+        <li style="grid-template-columns:1fr">Отзывы: Яндекс Карты, дословно, имена как «Имя Ф.». Отзыв на 1 звезду про доставку руля в Воронеж на сайт не поставлен.</li>
+        <li style="grid-template-columns:1fr">Не на сайте до вашего ответа: часы работы, предоплата, trade-in, акции и скидки, Telegram, стаж.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>Демо-макет «Рули сюда!»</span><a href="index.html">На сайт</a></div></footer>
+<script src="data.js"></script>
+<script src="photo-meta.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var D = window.RULI, M = window.RuliMsg;
+  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var ex1 = M.estimateText({ car: 'Kia Rio 2019', subj: ['wheel', 'knob'], mat: 'eco', wish: 'Облезла кожа сверху, хочу серую нить', spare: true });
+  var ex2 = M.buildText({ car: 'Toyota Camry 2016', heat: 'yes', buttons: 'unknown', material: 'eco', texture: 'Dakota', perforation: 'grip', insert: 'adv', stitch: 'macrame', thread: 'red', mark: 'adv', extras: [], spare: false, sample: null });
+  var ex3 = M.buildText({ car: 'Hyundai Solaris 2017', heat: '', buttons: '', material: 'adv', texture: 'adv', perforation: 'adv', insert: 'adv', stitch: 'adv', thread: 'grey', mark: 'adv', extras: [], spare: true, sample: 683 });
+  document.getElementById('paths').innerHTML = [
+    ['1. «Узнать стоимость по фото»', 'Главная кнопка первого экрана. Клиент пишет машину, что перетянуть (руль, ручка или юбка КПП) и по желанию, что не нравится. Видит вашу цену «от» и ваши слова, от чего растёт итог. Фото прикладывает в чате.', ex1],
+    ['2. «Собрать свой руль»', 'Ваш словарь из постов: материал и фактура, перфорация, вставки, шов, нить, нулевая метка, доработки. Любой пункт можно оставить «на совет мастера», в сообщение попадает только выбранное. Подогрев и кнопки отдельно, с вариантом «не знаю».', ex2],
+    ['3. «Хочу так же» у работы', 'Работа становится образцом: в сообщении её название и ссылка на ваш пост, а отдельно то, что клиент хочет иначе. Машина из работы никогда не подставляется как машина клиента.', ex3]
+  ].map(function (p) { return '<div class="path"><h3>' + p[0] + '</h3><p class="mut">' + p[1] + '</p><p class="small mut">Пример сообщения:</p><pre>' + esc(p[2]) + '</pre></div>'; }).join('');
+  document.getElementById('oq').innerHTML = D.ownerQuestions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('');
+})();
+</script>
+</body>
+</html>
